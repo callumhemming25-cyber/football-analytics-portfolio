@@ -1,1 +1,32 @@
-
+{
+  "meta": {
+    "team": "Truro City",
+    "formation": "3-5-2 Single Pivot",
+    "fixture": "Weston Super Mare 2–1 Truro City",
+    "date": "28 Dec 2026",
+    "competition": "NL South"
+  },
+  "priority_summary": "Priority 1: Right-channel runs  |  Priority 2: Direct balls / long throws to Target Man  |  Priority 3: Transitions & wide cut-ins",
+  "arrows": [
+    {
+      "start": [77, 34],
+      "end": [82, 74],
+      "color": "#ffccd5",
+      "label": "Right-Side\nOverload\n(26' Assist)",
+      "label_pos": [89, 76]
+    }
+  ],
+  "lineup": [
+    {"x": 50, "y": 12, "number": 24, "label": "Stone (GK)", "color": "#1d3557"},
+    {"x": 24, "y": 29, "number": 20, "label": "Law (LCB)", "color": "#1d3557"},
+    {"x": 50, "y": 27, "number": 26, "label": "Kinsey (CCB)", "color": "#457b9d"},
+    {"x": 76, "y": 29, "number": 12, "label": "Oxlade-Chamb.\n(RCB)", "color": "#e63946"},
+    {"x": 14, "y": 51, "number": 3, "label": "Riley-Lowe\n(LWB)", "color": "#1d3557"},
+    {"x": 50, "y": 46, "number": 4, "label": "W. Dean (CDM)", "color": "#1d3557"},
+    {"x": 86, "y": 51, "number": 37, "label": "Tweedy (RWB)", "color": "#e63946"},
+    {"x": 34, "y": 65, "number": 14, "label": "Hasani (#8)", "color": "#1d3557"},
+    {"x": 66, "y": 65, "number": 33, "label": "T. Dean (#8)", "color": "#1d3557"},
+    {"x": 36, "y": 86, "number": 15, "label": "Jephcott (ST)", "color": "#f4a261"},
+    {"x": 64, "y": 86, "number": 10, "label": "Bogle (ST)", "color": "#f4a261"}
+  ]
+}
