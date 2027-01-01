@@ -1,12 +1,25 @@
-# 03 - Recruitment Shortlist Dashboard
+---
+
+### 4. `03-recruitment-dashboard/README.md`
+
+```markdown
+# 03 - Recruitment Dashboard (Unified Multi-Page App)
 
 ## Project Overview
-An interactive recruitment shortlist dashboard built with Python, Streamlit, and Plotly. It enables scouting staff and hiring managers to dynamically filter a player pool by age, minutes played, and position/role, compare key performance metrics on an interactive scatter plot, and review a sortable shortlist table.
+The central interactive web application for this portfolio, built with Python, Streamlit, and Plotly. Using `st.navigation()` and `st.Page()`, it brings **all three scouting lanes** into one seamless interface:
+1. **Opposition Analysis** — Interactive PPDA vs. High Turnovers pressing profiles and league table.
+2. **Player Profiles** — Dynamic positional percentile rankings for individual player benchmarking.
+3. **Recruitment Dashboard** — Filterable player shortlist with age, minutes, position, and scatter plot controls.
+
+## Live App
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://chemmingrecruitment-dashboard.streamlit.app/)
+
+Launch here: **[chemmingrecruitment-dashboard.streamlit.app](https://chemmingrecruitment-dashboard.streamlit.app/)**
 
 ## Methodology
-* **Data Filtering:** Apply real-time sidebar constraints (age range, minimum minutes threshold, and position/role selection) to eliminate small-sample noise and isolate target profiles.
-* **Metric Comparison:** Plot user-selected X-axis and Y-axis role metrics on an interactive Plotly scatter plot with hover tooltips displaying player name, club, age, minutes, and scout verdict.
-* **Decision Support:** Present summary KPIs (shortlisted count, average age, average minutes) alongside a formatted, sortable shortlist dataframe for rapid recruitment screening.
+* **Opposition Integration:** Pulls league-wide team pressing data (`PPDA`, `High Turnovers / 90`, `Passes Allowed / 90`) into an interactive quadrant scatter plot with opponent highlighting.
+* **Player Profiling Integration:** Computes `0–100` positional percentile ranks on the fly for the selected player and renders colour-coded horizontal bar charts.
+* **Recruitment Screening:** Applies real-time sidebar filters (age range, minimum minutes, position/role) to update KPI metrics, an interactive X/Y scatter plot, and a sortable shortlist dataframe.
 
 ## Data Sources
 * **League / Competition:** `[e.g., National League / National League South / League Two]`
@@ -15,8 +28,8 @@ An interactive recruitment shortlist dashboard built with Python, Streamlit, and
 
 ## Key Findings
 * `[Key Finding 1 — e.g., Filtering for U-28 strikers with 900+ minutes highlights high-pressing channel runners suitable for a 3-5-2 system.]`
-* `[Key Finding 2 — e.g., Plotting xG / 90 against Defensive Pressures / 90 surfaces out-of-possession workhorse forwards who also generate box threat.]`
-* `[Key Finding 3 — e.g., Combining quantitative shortlist filters with live video verdicts narrows the target pool to priority in-person viewing candidates.]`
+* `[Key Finding 2 — e.g., Plotting xG / 90 against Pressures / 90 surfaces out-of-possession workhorse forwards who also generate box threat.]`
+* `[Key Finding 3 — e.g., Unifying opposition analysis, player profiles, and shortlist filtering in one app streamlines pre-match and recruitment workflows.]`
 
 ![Recruitment Shortlist Dashboard Preview](./visuals/dashboard_preview.png)
 
@@ -24,5 +37,4 @@ An interactive recruitment shortlist dashboard built with Python, Streamlit, and
 From the **root directory** of the repository (`football-analytics-portfolio/`), ensure your dependencies are installed (`pip install -r requirements.txt`) and run:
 
 ```bash
-streamlit run 03-recruitment-dashboard/src/app.py
-
+streamlit run 03-recruitment-dashboard/src/app.
