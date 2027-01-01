@@ -1,157 +1,104 @@
 """
-Opposition Pressing Analysis
-----------------------------
-Generates a sample team pressing dataset (PPDA, High Turnovers, Passes Allowed)
-and exports a 300 DPI scatter plot profiling pressing intensity across a league.
+01 - Opposition Analysis (Team-Agnostic Report Generator)
+---------------------------------------------------------
+Generates a 300 DPI tactical base-formation & key-threat diagram from ANY
+opposition report JSON file.
 
-Usage (run from repository root):
-    python 01-opposition-analysis/src/opposition_analysis.py
+Usage (from repo root):
+    python 01-opposition-analysis/src/opposition_analysis.py \
+        --input 01-opposition-analysis/data/truro_city_28_12_2026.json
 """
 
+import argparse
+import json
 from pathlib import Path
 import matplotlib.pyplot as plt
-import pandas as pd
+import matplotlib.patches as patches
+
+VISUALS_DIR = Path("01-opposition-analysis/visuals")
 
 
-def load_sample_data() -> pd.DataFrame:
-    """
-    Creates a mock team-level pressing dataset for demonstration.
+def draw_pitch(ax):
+    """Draws a clean vertical football pitch (0-100 width x 0-120 length)."""
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 120)
+    ax.set_facecolor("#2E6F40")
 
-    TODO: Replace this function with a CSV loader pointing to your real
-    match/event data (e.g., stored locally outside Git or in a data folder):
-        df = pd.read_csv("path/to/opposition_pressing_data.csv")
-        return df.copy()
-    """
-    data = {
-        "Team": [
-            "Dorking Wanderers",
-            "Truro City",
-            "Port Vale",
-            "Bristol Rovers",
-            "Horsham",
-            "Weston-super-Mare",
-            "Team G",
-            "Team H",
-            "Team I",
-            "Team J",
-            "Team K",
-            "Team L",
-        ],
-        "PPDA": [7.8, 9.2, 10.4, 12.6, 11.8, 13.5, 8.5, 9.9, 11.1, 14.2, 12.0, 10.7],
-        "High Turnovers / 90": [9.4, 8.1, 6.8, 5.2, 6.1, 4.9, 8.9, 7.4, 5.8, 4.3, 6.5, 7.0],
-        "Passes Allowed / 90": [310, 345, 390, 440, 415, 465, 330, 370, 405, 490, 425, 385],
-    }
-
-    return pd.DataFrame(data)
+    ax.add_patch(patches.Rectangle((5, 5), 90, 110, fill=False, edgecolor="white", linewidth=2))
+    ax.plot([5, 95], [60, 60], color="white", linewidth=1.8)
+    ax.add_patch(patches.Circle((50, 60), 10, fill=False, edgecolor="white", linewidth=1.8))
+    ax.add_patch(patches.Rectangle((22, 5), 56, 18, fill=False, edgecolor="white", linewidth=1.8))
+    ax.add_patch(patches.Rectangle((22, 97), 56, 18, fill=False, edgecolor="white", linewidth=1.8))
+    ax.add_patch(patches.Rectangle((36, 5), 28, 6, fill=False, edgecolor="white", linewidth=1.5))
+    ax.add_patch(patches.Rectangle((36, 109), 28, 6, fill=False, edgecolor="white", linewidth=1.5))
+    ax.axis("off")
 
 
-def plot_pressing_profile(
-    df: pd.DataFrame,
-    target_team: str,
-    output_path: Path,
-) -> None:
-    """Generates and saves a 300 DPI PPDA vs. High Turnovers scatter plot."""
-    avg_ppda = df["PPDA"].mean()
-    avg_turnovers = df["High Turnovers / 90"].mean()
+def plot_opposition_report(report: dict, output_path: Path):
+    fig, ax = plt.subplots(figsize=(8, 10))
+    draw_pitch(ax)
 
-    fig, ax = plt.subplots(figsize=(9.5, 6))
-
-    # Plot league baseline teams
-    for _, row in df.iterrows():
-        is_target = row["Team"] == target_team
-        color = "#e63946" if is_target else "#457b9d"
-        size = 180 if is_target else 95
-        alpha = 1.0 if is_target else 0.78
-        zorder = 4 if is_target else 3
-
-        ax.scatter(
-            row["PPDA"],
-            row["High Turnovers / 90"],
-            s=size,
-            color=color,
-            alpha=alpha,
-            edgecolors="#ffffff",
-            linewidth=1.2,
-            zorder=zorder,
+    # Plot any tactical arrows (e.g. overloads, pressing traps, transitions)
+    for arrow in report.get("arrows", []):
+        ax.annotate(
+            "",
+            xy=tuple(arrow["end"]),
+            xytext=tuple(arrow["start"]),
+            arrowprops=dict(
+                arrowstyle="->",
+                color=arrow.get("color", "#ffccd5"),
+                lw=2.5,
+                linestyle="--",
+            ),
         )
+        if arrow.get("label"):
+            ax.text(
+                arrow["label_pos"][0],
+                arrow["label_pos"][1],
+                arrow["label"],
+                color=arrow.get("color", "#ffccd5"),
+                fontsize=8,
+                fontweight="bold",
+                ha="center",
+            )
 
-        # Offset labels slightly for readability
-        ax.text(
-            row["PPDA"],
-            row["High Turnovers / 90"] + 0.18,
-            row["Team"],
-            fontsize=8.5 if not is_target else 9.5,
-            fontweight="bold" if is_target else "normal",
-            color="#222222",
-            ha="center",
-            va="bottom",
-            zorder=5,
+    # Plot any Starting XI
+    for p in report["lineup"]:
+        color = p.get("color", "#1d3557")
+        ax.add_patch(
+            patches.Circle((p["x"], p["y"]), 4.6, facecolor=color, edgecolor="white", linewidth=1.8, zorder=4)
         )
+        ax.text(p["x"], p["y"], str(p["number"]), color="white", fontsize=10, fontweight="bold", ha="center", va="center", zorder=5)
+        ax.text(p["x"], p["y"] - 7.5, p["label"], color="white", fontsize=8.2, fontweight="bold", ha="center", va="top", zorder=5)
 
-    # League average reference lines
-    ax.axvline(avg_ppda, color="#888888", linestyle="--", linewidth=0.9, alpha=0.8, zorder=1)
-    ax.axhline(avg_turnovers, color="#888888", linestyle="--", linewidth=0.9, alpha=0.8, zorder=1)
-
-    # Quadrant hint annotations
-    ax.text(
-        df["PPDA"].min() - 0.15,
-        df["High Turnovers / 90"].max() + 0.45,
-        "High Press / Aggressive",
-        fontsize=8.5,
-        color="#2a9d8f",
-        fontweight="bold",
-        ha="left",
-    )
-    ax.text(
-        df["PPDA"].max() + 0.15,
-        df["High Turnovers / 90"].min() - 0.35,
-        "Low Block / Passive",
-        fontsize=8.5,
-        color="#e76f51",
-        fontweight="bold",
-        ha="right",
-    )
-
-    # Invert x-axis so lower (more aggressive) PPDA sits on the left/right consistently
-    ax.invert_xaxis()
-    ax.set_xlabel("PPDA (Passes Allowed Per Defensive Action) — Lower = More Aggressive", fontsize=10, labelpad=8)
-    ax.set_ylabel("High Turnovers per 90", fontsize=10, labelpad=8)
+    meta = report["meta"]
     ax.set_title(
-        f"Opposition Pressing Profile: {target_team} vs. League Sample\n"
-        "Sample Data | Dashed lines indicate league averages",
-        fontsize=12,
+        f"Opposition Analysis: {meta['team']} ({meta['formation']})\n"
+        f"{meta['fixture']} | {meta['date']} ({meta['competition']})",
+        fontsize=12.5,
         fontweight="bold",
-        loc="left",
+        color="#111111",
         pad=14,
     )
 
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#cccccc")
-    ax.spines["bottom"].set_color("#cccccc")
-    ax.grid(True, linestyle=":", linewidth=0.6, alpha=0.5, zorder=0)
+    if report.get("priority_summary"):
+        fig.text(0.5, 0.02, report["priority_summary"], ha="center", fontsize=8.5, color="#333333")
 
-    plt.tight_layout()
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    plt.savefig(output_path, dpi=300, bbox_inches="tight")
+    plt.tight_layout(rect=[0, 0.04, 1, 1])
+    plt.savefig(output_path, dpi=300)
     plt.close(fig)
-
-
-def main() -> None:
-    """Runs the opposition pressing analysis pipeline and exports the chart."""
-    # Resolve path relative to this script (no hardcoded absolute paths)
-    project_dir = Path(__file__).resolve().parent.parent
-    output_path = project_dir / "visuals" / "pressing_profile.png"
-
-    df = load_sample_data()
-
-    # TODO: Change target_team to the upcoming opponent you are analysing
-    target_team = "Port Vale"
-
-    plot_pressing_profile(df, target_team, output_path)
-    print(f"Saved opposition pressing chart to: {output_path}")
+    print(f"Saved opposition visual to {output_path}")
 
 
 if __name__ == "__main__":
-    main()":
-    main()
+    parser = argparse.ArgumentParser(description="Generate an opposition analysis tactical diagram from JSON.")
+    parser.add_argument("--input", required=True, help="Path to opposition report JSON file.")
+    parser.add_argument("--output", default=None, help="Optional custom output .png path.")
+    args = parser.parse_args()
+
+    input_path = Path(args.input)
+    report_data = json.loads(input_path.read_text(encoding="utf-8"))
+    out_file = Path(args.output) if args.output else VISUALS_DIR / f"{input_path.stem}.png"
+
+    plot_opposition_report(report_data, out_file)
