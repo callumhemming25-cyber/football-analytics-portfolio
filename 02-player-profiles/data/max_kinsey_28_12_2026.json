@@ -1,30 +1,59 @@
 {
+  "report_type": "player",
   "meta": {
-    "name": "Max Kinsey",
-    "position": "Centre Back",
+    "title": "Max Kinsey",
     "club": "Truro City",
-    "age": 21,
-    "overall_grade": 8,
-    "average_rating": 7.6,
-    "verdict": "SIGN",
-    "date_scouted": "28/12/2026",
+    "position_or_formation": "Centre Back (Ball-Playing CCB / Libero)",
+    "age_or_score": "Age 21",
+    "date": "28 Dec 2026",
     "opponent": "Weston Super Mare",
     "competition": "National League South",
     "scout": "Callum Hemming",
-    "role": "Ball-Playing CCB (Libero)"
+    "summary_tag": "SIGN (8/10 | Avg 7.6/10)"
   },
-  "radar": {
-    "Pace": 6,
-    "Technical": 8,
-    "Passing": 8.5,
-    "Vision": 9,
-    "Awareness": 8,
-    "Work Rate": 8
+  "scores": {
+    "radar": {
+      "Pace": 6,
+      "Technical": 8,
+      "Passing": 8.5,
+      "Vision": 9,
+      "Awareness": 8,
+      "Work Rate": 8
+    },
+    "categories": {
+      "Technical Abilities": 7.9,
+      "Tactical Ability": 8.0,
+      "Athletic Ability": 6.8,
+      "Character": 7.6
+    }
   },
-  "category_averages": {
-    "Character": 7.6,
-    "Athletic Ability": 6.8,
-    "Technical Abilities": 7.9,
-    "Tactical Ability": 8.0
-  }
+  "sections": [
+    {
+      "title": "Key Strengths",
+      "items": [
+        "Ball-Playing & Progression (Ball Control 9, Short Passing 9, Long Passing 8): hits line-breaking vertical passes (1', 5', 63') and chance-creating long balls (36').",
+        "Aerial Dominance & Duel Quality (Heading 9, Tackling 9): consistently wins first contact from goal kicks, deep free kicks, and crosses (7', 18', 34', 49', 91').",
+        "Vision & Game Reading (Vision 9, Awareness 8): natural stepper into the middle third (15', 29', 63') with early defensive cover (3', 47').",
+        "Physical Presence & Mental Bravery (Body Strength 8, Work Rate 8, Mental/Physical Bravery 9): baits the press (82') and demands the ball after challenges (44', 56')."
+      ]
+    },
+    {
+      "title": "Areas for Improvement",
+      "items": [
+        "Weak Foot Reliance: Right Foot 9 vs. Left Foot 6 — higher-level strikers will press him onto his weaker side.",
+        "Set-Piece Marking & Awareness: Man scored Weston's first goal from a set piece (58') and won first contact at 74'.",
+        "1v1 Isolation in Wide Areas: Pace 6, Sharpness 6, Mobility 6 — bypassed twice in wide transitions (13', 65').",
+        "Footage Limitation: Leadership (6) and Talkative (6) require live validation."
+      ]
+    },
+    {
+      "title": "Development Plan & Viewing Actions",
+      "items": [
+        "Drills forcing him to open onto his Left Foot (6) under aggressive pressing.",
+        "Transition from man-marking to zonal-dominant set-piece defending to maximise Heading (9).",
+        "S.A.Q. programme focusing on hip-turn mechanics for frontal-to-recovery sprint transitions.",
+        "Live follow-up: observe in a non-ball-dominant fixture and against mobile attackers forcing wide transitions."
+      ]
+    }
+  ]
 }
