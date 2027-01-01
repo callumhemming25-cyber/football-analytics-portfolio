@@ -1,58 +1,63 @@
-"""Starter script for opposition analysis."""
+"""
+Opposition analysis starter script.
 
-import struct
-import zlib
+Generates a sample team pressing profile and saves a 300 DPI PNG chart.
+Replace the sample data section with a real CSV loaded via pandas.
+"""
+
 from pathlib import Path
 
-
-PROJECT_DIR = Path(__file__).resolve().parents[1]
-VISUALS_DIR = PROJECT_DIR / "visuals"
-OUTPUT_FILE = VISUALS_DIR / "pressing_profile.png"
-WIDTH = 800
-HEIGHT = 500
+import matplotlib.pyplot as plt
+import pandas as pd
 
 
-def png_chunk(chunk_type: bytes, data: bytes) -> bytes:
-    """Build one PNG data chunk."""
-    return (
-        struct.pack(">I", len(data))
-        + chunk_type
-        + data
-        + struct.pack(">I", zlib.crc32(chunk_type + data) & 0xFFFFFFFF)
-    )
+def load_data() -> pd.DataFrame:
+    """Load pressing data."""
+    # TODO: Replace the sample data with real data, for example:
+    # df = pd.read_csv("path/to/opposition_pressing_data.csv")
+    data = {
+        "Team": ["Team A", "Team B", "Team C", "Team D"],
+        "PPDA": [8.5, 11.2, 9.8, 14.1],
+        "High Turnovers": [14, 9, 12, 7],
+        "Passes Allowed": [118, 142, 126, 165],
+    }
+
+    return pd.DataFrame(data)
 
 
-def create_placeholder_chart() -> None:
-    """Create a starter pressing-profile chart for replacement with match data."""
-    VISUALS_DIR.mkdir(parents=True, exist_ok=True)
+def create_pressing_profile(df: pd.DataFrame) -> None:
+    """Create and save a team pressing-profile summary chart."""
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
 
-    rows = []
-    for y in range(HEIGHT):
-        row = bytearray([0])
-        for x in range(WIDTH):
-            row.extend((230, 242, 233) if y < 70 else (35, 95, 68))
-        rows.append(bytes(row))
+    metrics = [
+        ("PPDA", "PPDA"),
+        ("High Turnovers", "High Turnovers"),
+        ("Passes Allowed", "Passes Allowed"),
+    ]
 
-    signature = b"\x89PNG\r\n\x1a\n"
-    ihdr = struct.pack(">IIBBBBB", WIDTH, HEIGHT, 8, 2, 0, 0, 0)
-    pixels_per_meter = round(300 / 0.0254)
-    phys = struct.pack(">IIB", pixels_per_meter, pixels_per_meter, 1)
+    for ax, (column, title) in zip(axes, metrics):
+        ax.bar(df["Team"], df[column], color="#1F4E78")
+        ax.set_title(title)
+        ax.set_ylabel(title)
+        ax.tick_params(axis="x", rotation=30)
 
-    png = b"".join(
-        (
-            signature,
-            png_chunk(b"IHDR", ihdr),
-            png_chunk(b"pHYs", phys),
-            png_chunk(b"IDAT", zlib.compress(b"".join(rows), 9)),
-            png_chunk(b"IEND", b""),
-        )
-    )
-    OUTPUT_FILE.write_bytes(png)
+    fig.suptitle("Opposition Pressing Profile", fontsize=16)
+    fig.tight_layout()
+
+    project_dir = Path(__file__).resolve().parents[1]
+    output_dir = project_dir / "visuals"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    output_path = output_dir / "pressing_profile.png"
+    fig.savefig(output_path, dpi=300, bbox_inches="tight")
+    plt.close(fig)
+
+    print(f"Chart saved to: {output_path}")
 
 
 def main() -> None:
-    create_placeholder_chart()
-    print(f"Starter chart written to {OUTPUT_FILE}")
+    df = load_data()
+    create_pressing_profile(df)
 
 
 if __name__ == "__main__":
