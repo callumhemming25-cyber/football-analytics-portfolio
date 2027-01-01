@@ -1,46 +1,27 @@
-# Football Analytics Portfolio
+# 03 - Recruitment Shortlist Dashboard
 
-A collection of football analytics, scouting, and recruitment projects built in Python. This portfolio demonstrates how statistical analysis and interactive visualisation can turn football data into clear tactical and recruitment decisions.
+## Project Overview
+An interactive recruitment shortlist dashboard built with Python, Streamlit, and Plotly. It enables scouting staff and hiring managers to dynamically filter a player pool by age, minutes played, and position/role, compare key performance metrics on an interactive scatter plot, and review a sortable shortlist table.
 
-## Live Dashboard
+## Methodology
+* **Data Filtering:** Apply real-time sidebar constraints (age range, minimum minutes threshold, and position/role selection) to eliminate small-sample noise and isolate target profiles.
+* **Metric Comparison:** Plot user-selected X-axis and Y-axis role metrics on an interactive Plotly scatter plot with hover tooltips displaying player name, club, age, minutes, and scout verdict.
+* **Decision Support:** Present summary KPIs (shortlisted count, average age, average minutes) alongside a formatted, sortable shortlist dataframe for rapid recruitment screening.
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://share.streamlit.io/)
+## Data Sources
+* **League / Competition:** `[e.g., National League / National League South / League Two]`
+* **Season:** `[e.g., 2026/27]`
+* **Provider:** `[e.g., Internal Scouting Reports / Wyscout / FBref / StatsBomb Open Data]` *(Currently populated with realistic mock scouting data for demonstration.)*
 
-> **Placeholder:** Replace the link above with the deployed Streamlit Community Cloud URL when the recruitment dashboard is published.
+## Key Findings
+* `[Key Finding 1 — e.g., Filtering for U-28 strikers with 900+ minutes highlights high-pressing channel runners suitable for a 3-5-2 system.]`
+* `[Key Finding 2 — e.g., Plotting xG / 90 against Defensive Pressures / 90 surfaces out-of-possession workhorse forwards who also generate box threat.]`
+* `[Key Finding 3 — e.g., Combining quantitative shortlist filters with live video verdicts narrows the target pool to priority in-person viewing candidates.]`
 
-## Projects
+![Recruitment Shortlist Dashboard Preview](./visuals/dashboard_preview.png)
 
-| Project | Description |
-|---|---|
-| [Opposition Tactical & Pressing Analysis](./01-opposition-analysis/) | Analysis of opponent strengths, weaknesses, pressing patterns, and tactical tendencies. |
-| [Quantitative Player Profiling & Role Comparisons](./02-player-profiles/) | Player attribute profiles, percentile comparisons, and role-based evaluation. |
-| [Interactive Recruitment Shortlist Dashboard](./03-recruitment-dashboard/) | A Streamlit dashboard for identifying and comparing recruitment targets. |
-
-## Reference Repositories
-
-These repositories provide inspiration and benchmarking examples. They are not copied or included as source code in this portfolio.
-
-- [jakeyk11/football-data-analytics](https://github.com/jakeyk11/football-data-analytics)
-- [eddwebster/football_analytics](https://github.com/eddwebster/football_analytics)
-- [diegopastor/awesome-football-analytics](https://github.com/diegopastor/awesome-football-analytics)
-
-## Tech Stack
-
-- Python 3.12
-- pandas and NumPy for data preparation and analysis
-- Matplotlib and Plotly for static and interactive visualisations
-- Streamlit for recruitment dashboarding
-- Jupyter Notebook for exploratory analysis
-- Git and GitHub for version control and portfolio hosting
-
-## Local Setup
-
-Clone the repository and install the dependencies:
+## How to Run
+From the **root directory** of the repository (`football-analytics-portfolio/`), ensure your dependencies are installed (`pip install -r requirements.txt`) and run:
 
 ```bash
-git clone https://github.com/callumhemming25-cyber/football-analytics-portfolio.git
-cd football-analytics-portfolio
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+streamlit run 03-recruitment-dashboard/src/app.py
