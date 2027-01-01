@@ -8,27 +8,24 @@ A collection of football analytics, scouting, and recruitment projects built in 
 Launch the unified multi-page app here: **[chemmingrecruitment-dashboard.streamlit.app](https://chemmingrecruitment-dashboard.streamlit.app/)**
 
 Use the sidebar navigation in the app to switch seamlessly between:
-* **Opposition Analysis** — PPDA vs. High Turnovers scatter plots, league pressing table, and opponent highlighting.
-* **Player Profiles** — Positional percentile rankings and per-90 benchmarks across key metrics.
-* **Recruitment Dashboard** — Filterable player shortlist by age, minutes played, position/role, and interactive metric comparisons.
+* **Player Profiles** — PFSA-style qualitative and quantitative scouting reports featuring KPI scorecards, 6-axis attribute radar charts, category breakdowns (Technical, Tactical, Athletic, Character), match context, development plans, and role-fit verdicts (currently showcasing **Max Kinsey — Truro City**).
+* **Opposition Analysis** — Post-match tactical opposition reports featuring expected line-ups, formation diagrams, priority threats with evidenced minutes and counter-plans, tactical phase breakdowns, and individual player notes (currently showcasing **Weston Super Mare 2–1 Truro City**).
+* **Recruitment Dashboard** — External API player comparison tool pulling from **API-Football v3** across EFL League Two, National League, National League North, and National League South, with age/minutes/position filters, interactive scatter plots, and a sortable comparison table (with a built-in fallback pool).
 
 ## Projects
-* **[01-opposition-analysis](./01-opposition-analysis/)** — Opposition tactical and pressing intensity analysis (integrated into the live Streamlit app).
-* **[02-player-profiles](./02-player-profiles/)** — Quantitative player profiling using positional percentile ranks (integrated into the live Streamlit app).
-* **[03-recruitment-dashboard](./03-recruitment-dashboard/)** — Multi-page Streamlit application housing the Recruitment Shortlist alongside Opposition Analysis and Player Profiles.
+* **[01-opposition-analysis](./01-opposition-analysis/)** — Opposition tactical, pressing, and post-match analysis workflows (integrated into the live Streamlit app).
+* **[02-player-profiles](./02-player-profiles/)** — Quantitative and qualitative player profiling combining PFSA-style PDF scouting reports with radar visualisations (integrated into the live Streamlit app).
+* **[03-recruitment-dashboard](./03-recruitment-dashboard/)** — Multi-page Streamlit application housing the external API Recruitment Dashboard alongside Player Profiles and Opposition Analysis.
 
 ## Reference Repositories
 Open-source football analytics repositories forked for inspiration and methodology benchmarking:
-
-jakeyk11/football-data-analytics
-
-eddwebster/football_analytics
-
-diegopastor/awesome-football-analytics
+* [jakeyk11/football-data-analytics](https://github.com/jakeyk11/football-data-analytics)
+* [eddwebster/football_analytics](https://github.com/eddwebster/football_analytics)
+* [diegopastor/awesome-football-analytics](https://github.com/diegopastor/awesome-football-analytics)
 
 ## Tech Stack
 * **Language:** Python 3.12
-* **Data & Analysis:** `pandas`, `numpy`
+* **Data & APIs:** `pandas`, `numpy`, `requests` (API-Football v3)
 * **Visualisation:** `matplotlib`, `plotly`
 * **Web App & Deployment:** `streamlit` (Streamlit Community Cloud)
 
