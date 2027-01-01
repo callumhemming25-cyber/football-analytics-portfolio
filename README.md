@@ -18,10 +18,32 @@ Launch the multi-page Streamlit app here: **[chemmingrecruitment-dashboard.strea
 * **Visualisation:** `matplotlib`, `plotly`
 * **Web App & Deployment:** `streamlit` (Streamlit Community Cloud)
 
+## Bash
+python 01-opposition-analysis/src/opposition_analysis.py
+python 02-player-profiles/src/player_profiling.py
+streamlit run 03-recruitment-dashboard/src/app.py
+
+## Reference Repositories
+Open-source football analytics repositories forked for inspiration and methodology benchmarking:
+
+jakeyk11/football-data-analytics
+
+eddwebster/football_analytics
+
+diegopastor/awesome-football-analytics
+
+
 ## Local Setup
 Clone the repository and install the required dependencies:
 
-```bash
+## Bash
 git clone [https://github.com/callumhemming25-cyber/football-analytics-portfolio.git](https://github.com/callumhemming25-cyber/football-analytics-portfolio.git)
 cd football-analytics-portfolio
 pip install -r requirements.txt
+
+
+### Quick Copy-Paste for `03-recruitment-dashboard/README.md`
+To keep everything consistent, you can also add this line right under **How to Run** in your `03-recruitment-dashboard/README.md`:
+
+### Live App
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://chemmingrecruitment-dashboard.streamlit.app/)
