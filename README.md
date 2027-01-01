@@ -30,3 +30,12 @@ Clone the repository and install the required dependencies:
 git clone [https://github.com/callumhemming25-cyber/football-analytics-portfolio.git](https://github.com/callumhemming25-cyber/football-analytics-portfolio.git)
 cd football-analytics-portfolio
 pip install -r requirements.txt
+
+Reference Repositories
+Open-source football analytics repositories forked for inspiration and methodology benchmarking:
+
+jakeyk11/football-data-analytics
+
+eddwebster/football_analytics
+
+diegopastor/awesome-football-analytics
