@@ -44,22 +44,3 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-```
-
-On Windows, activate the virtual environment with:
-
-```powershell
-.venv\Scripts\Activate.ps1
-```
-
-Run the opposition analysis starter script with:
-
-```bash
-python 01-opposition-analysis/src/opposition_analysis.py
-```
-
-If a Streamlit dashboard is added, run it with:
-
-```bash
-streamlit run 03-recruitment-dashboard/app.py
-```
