@@ -1,65 +1,50 @@
+### 2. Unified Opposition Example (`01-opposition-analysis/data/truro_city_28_12_2026.json`)
+
+```json
 {
+  "report_type": "opposition",
   "meta": {
-    "team": "Truro City",
-    "formation": "3-5-2 (Single Pivot) / 5-3-2 OOP",
-    "fixture": "Weston Super Mare 2–1 Truro City",
+    "title": "Truro City",
+    "club": "Truro City",
+    "position_or_formation": "3-5-2 (Single Pivot) / 5-3-2 OOP",
+    "age_or_score": "Weston Super Mare 2–1 Truro City",
     "date": "28 Dec 2026",
-    "competition": "National League South"
+    "opponent": "Weston Super Mare",
+    "competition": "National League South",
+    "scout": "Callum Hemming",
+    "summary_tag": "Post-Match Opposition Report"
   },
-  "key_threats": [
+  "scores": {},
+  "sections": [
     {
-      "priority": 1,
-      "threat": "Final Third Right-Side Overloads",
-      "focus": "Christian Oxlade-Chamberlain (#12) & RWB Tom Tweedy (#37)",
-      "detail": "Oxlade-Chamberlain vacates RCB with late third-man runs (6', 14', 18', 26' assist, 28'), creating 2v1 situations against the opposition left-back and assisting Tom Dean's opener."
+      "title": "Key Threats",
+      "items": [
+        "Priority 1 — Final Third Right-Side Overloads (Oxlade-Chamberlain #12 & Tweedy #37): late third-man runs (6', 14', 18', 26' assist, 28') create 2v1s against the opposition left-back.",
+        "Priority 2 — Direct Balls & Long Throws (Omar Bogle #10): focal point for long throws (2', 12', 40'), pins markers, lays off (23'), and gambles over the top (35').",
+        "Priority 3 — Central Transitions Post-64' (Dewsbury #11 & Jephcott #15): fluid front two attacking half-spaces (75' foul won, late Jephcott SOT).",
+        "Priority 3 — Cutting Inside onto Left Foot (Luke Jephcott #15): repeatedly finds shooting lanes on his left foot (17' SOT, second-half SOT, 93' blocked effort)."
+      ]
     },
     {
-      "priority": 2,
-      "threat": "Direct Balls & Long Throws into Target Man",
-      "focus": "Omar Bogle (#10)",
-      "detail": "Acts as the focal point for long throw-ins (2', 12', 40') and direct play; pins markers, lays off for shots (23'), and gambles on balls over the top (35')."
+      "title": "Weaknesses",
+      "items": [
+        "Single pivot (#4 Will Dean) struggles to sweep up second balls after initial defensive actions.",
+        "Aggressive wide pressing by wing-backs leaves internal channels open for underlapping runs (48', 69').",
+        "Vulnerable to back-post crosses when centre-backs are dragged wide (13', 68').",
+        "Set-piece concentration lapses at defensive corners (58' goal conceded, 74' big chance).",
+        "Wide 1v1 isolation against pacey attackers (Kinsey beaten at 13' and 65') and space vacated by Oxlade-Chamberlain."
+      ]
     },
     {
-      "priority": 3,
-      "threat": "Central Transitions (Post-64')",
-      "focus": "Ollie Dewsbury (#11) & Luke Jephcott (#15)",
-      "detail": "After Dewsbury entered (64'), Truro shifted to a fluid front two exploiting half-spaces (75' foul won, late Jephcott shot on target)."
-    },
-    {
-      "priority": 3,
-      "threat": "Cutting Inside onto Left Foot",
-      "focus": "Luke Jephcott (#15)",
-      "detail": "Consistently receives wide or on the edge of the box and cuts inside onto his left foot (17' SOT, second-half SOT, 93' blocked effort)."
-    }
-  ],
-  "weaknesses": [
-    "Single pivot (#4 Will Dean) struggles to sweep up second balls after initial defensive actions, exposing the backline.",
-    "Aggressive wide pressing by wing-backs creates tunnel vision, leaving internal channels open for underlapping runs (48', 69').",
-    "Vulnerable to back-post crosses when centre-backs are dragged wide (13', 68').",
-    "Set-piece concentration lapses at defensive corners (conceded goal at 58' and another big chance at 74').",
-    "Wide 1v1 isolation against pacey attackers (Kinsey beaten in wide transitions at 13' and 65').",
-    "Space vacated on the right side of the back three whenever Oxlade-Chamberlain pushes forward."
-  ],
-  "how_to_play_against": [
-    {
-      "area": "Nullifying Right-Side Overloads",
-      "instruction": "Deploy a disciplined left-sided midfielder to track Oxlade-Chamberlain as soon as he crosses halfway; pin LB to RWB Tweedy and immediately exploit the vacated RCB space in transition."
-    },
-    {
-      "area": "Defending Direct Play & Long Throws",
-      "instruction": "Engage Omar Bogle early and stay goal-side with physical contact so he cannot turn. Position a second defender to sweep lay-offs and drop 5 yards when deep distributors have open shoulders."
-    },
-    {
-      "area": "Stopping Central Transitions",
-      "instruction": "Keep a 'plus one' / 3-2 double-pivot rest defence when chasing. Anchor a disciplined #6 to intercept the first pass into Jephcott and commit tactical fouls early in the middle third."
-    },
-    {
-      "area": "Handling Luke Jephcott",
-      "instruction": "Show him outside onto his weaker right foot without biting on his feint inside, and stay alert to second-phase balls on the edge of the box."
-    },
-    {
-      "area": "Set-Piece Exploitation",
-      "instruction": "Look to win corners in volume to test their man-to-man corner marking and attack the back post."
+      "title": "How to Play Against Them",
+      "items": [
+        "Nullify Right-Side Overloads: deploy a disciplined left-sided midfielder to track Oxlade-Chamberlain across halfway; pin LB to Tweedy and exploit vacated RCB space in transition.",
+        "Defend Direct Play & Long Throws: engage Bogle early, stay goal-side with physical contact, keep a second defender sweeping lay-offs, and drop 5 yards when deep distributors have open shoulders.",
+        "Stop Central Transitions: keep a 'plus one' / 3-2 double-pivot rest defence when chasing; anchor a #6 to cut the first pass into Jephcott and commit tactical fouls early.",
+        "Handle Jephcott: show him outside onto his weaker right foot without biting on his feint inside; stay alert to second-phase balls.",
+        "Set Pieces: win corners in volume to test their man-to-man corner marking and attack the back post."
+      ]
     }
   ]
 }
+```[cite: 5, 7, 8, 9, 13, 14, 16]
