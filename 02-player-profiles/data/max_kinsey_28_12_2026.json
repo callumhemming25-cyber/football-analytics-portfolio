@@ -1,1 +1,30 @@
-
+{
+  "meta": {
+    "name": "Max Kinsey",
+    "position": "Centre Back",
+    "club": "Truro City",
+    "age": 21,
+    "overall_grade": 8,
+    "average_rating": 7.6,
+    "verdict": "SIGN",
+    "date_scouted": "28/12/2026",
+    "opponent": "Weston Super Mare",
+    "competition": "National League South",
+    "scout": "Callum Hemming",
+    "role": "Ball-Playing CCB (Libero)"
+  },
+  "radar": {
+    "Pace": 6,
+    "Technical": 8,
+    "Passing": 8.5,
+    "Vision": 9,
+    "Awareness": 8,
+    "Work Rate": 8
+  },
+  "category_averages": {
+    "Character": 7.6,
+    "Athletic Ability": 6.8,
+    "Technical Abilities": 7.9,
+    "Tactical Ability": 8.0
+  }
+}
