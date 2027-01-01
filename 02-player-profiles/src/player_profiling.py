@@ -1,161 +1,102 @@
 """
-Player Profiling Model
-----------------------
-Calculates positional percentile ranks across key football metrics for a
-sample player pool and exports a 300 DPI horizontal percentile bar chart.
+02 - Player Profiling (Player-Agnostic Report Generator)
+--------------------------------------------------------
+Generates a 300 DPI scouting card (radar + category averages) from ANY
+player scouting JSON file.
 
-Usage (run from repository root):
-    python 02-player-profiles/src/player_profiling.py
+Usage (from repo root):
+    python 02-player-profiles/src/player_profiling.py \
+        --input 02-player-profiles/data/max_kinsey.json
 """
 
+import argparse
+import json
 from pathlib import Path
-import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
+import matplotlib.pyplot as plt
+
+VISUALS_DIR = Path("02-player-profiles/visuals")
 
 
-def load_sample_data() -> pd.DataFrame:
-    """
-    Creates a mock dataset of strikers (per 90 metrics) for demonstration.
+def plot_player_profile(report: dict, output_path: Path):
+    meta = report["meta"]
+    radar_labels = list(report["radar"].keys())
+    radar_scores = list(report["radar"].values())
 
-    TODO: Replace this function with a CSV loader pointing to your real
-    scouting/event data (e.g., stored locally outside Git or in a data folder):
-        df = pd.read_csv("path/to/your_data.csv")
-        return df[df["Minutes"] >= 900].copy()
-    """
-    rng = np.random.default_rng(seed=42)
-    players = [
-        "Alfie Rutherford",
-        "Ellis Harrison",
-        "Player C",
-        "Player D",
-        "Player E",
-        "Player F",
-        "Player G",
-        "Player H",
-        "Player I",
-        "Player J",
-    ]
+    categories = list(report["category_averages"].keys())
+    cat_avgs = list(report["category_averages"].values())
 
-    data = {
-        "Player": players,
-        "Position": ["Striker"] * len(players),
-        "Minutes": rng.integers(900, 2400, size=len(players)),
-        "xG / 90": np.round(rng.uniform(0.18, 0.62, size=len(players)), 2),
-        "Shots / 90": np.round(rng.uniform(1.2, 3.8, size=len(players)), 2),
-        "Key Passes / 90": np.round(rng.uniform(0.4, 1.9, size=len(players)), 2),
-        "Progressive Carries / 90": np.round(rng.uniform(0.8, 3.5, size=len(players)), 2),
-        "Touches in Box / 90": np.round(rng.uniform(2.1, 6.4, size=len(players)), 2),
-        "Aerial Duels Won / 90": np.round(rng.uniform(1.5, 6.8, size=len(players)), 2),
-        "Defensive Pressures / 90": np.round(rng.uniform(8.0, 21.0, size=len(players)), 2),
-        "Pass Completion %": np.round(rng.uniform(62.0, 84.0, size=len(players)), 1),
-    }
+    angles = np.linspace(0, 2 * np.pi, len(radar_labels), endpoint=False).tolist()
+    scores_closed = radar_scores + [radar_scores[0]]
+    angles_closed = angles + [angles[0]]
 
-    return pd.DataFrame(data)
+    fig = plt.figure(figsize=(11, 5.4), facecolor="white")
 
+    # Left panel: Radar chart
+    ax1 = fig.add_subplot(121, polar=True)
+    ax1.set_theta_offset(np.pi / 2)
+    ax1.set_theta_direction(-1)
+    ax1.plot(angles_closed, scores_closed, color="#4B2E83", linewidth=2.5)
+    ax1.fill(angles_closed, scores_closed, color="#4B2E83", alpha=0.25)
+    ax1.set_xticks(angles)
+    ax1.set_xticklabels(radar_labels, fontsize=10, fontweight="bold")
+    ax1.set_ylim(0, 10)
+    ax1.set_yticks([2, 4, 6, 8, 10])
+    ax1.set_yticklabels(["2", "4", "6", "8", "10"], fontsize=8, color="#555555")
+    ax1.set_title("Key Attribute Radar (/10)", fontsize=11, fontweight="bold", pad=16)
 
-def calculate_percentiles(df: pd.DataFrame, metrics: list[str]) -> pd.DataFrame:
-    """Computes 0–100 percentile ranks for each specified metric."""
-    pct_df = df[["Player", "Position", "Minutes"]].copy()
-    for metric in metrics:
-        pct_df[metric] = df[metric].rank(pct=True).mul(100).round(0).astype(int)
-    return pct_df
+    # Right panel: Category averages
+    ax2 = fig.add_subplot(122)
+    bar_colors = ["#457b9d", "#e76f51", "#2a9d8f", "#4B2E83"][: len(categories)]
+    bars = ax2.barh(categories, cat_avgs, color=bar_colors, height=0.55)
+    ax2.set_xlim(0, 10)
+    ax2.axvline(
+        meta["average_rating"],
+        color="#333333",
+        linestyle="--",
+        linewidth=1.2,
+        label=f"Overall Avg ({meta['average_rating']:.1f}/10)",
+    )
+    ax2.set_xlabel("Category Average Score (/10)", fontsize=10)
+    ax2.set_title("PFSA Category Breakdown", fontsize=11, fontweight="bold", pad=12)
+    ax2.grid(axis="x", linestyle=":", alpha=0.6)
+    ax2.legend(loc="lower right", fontsize=8.5)
 
+    for bar, val in zip(bars, cat_avgs):
+        ax2.text(val + 0.15, bar.get_y() + bar.get_height() / 2, f"{val:.1f}/10", va="center", fontweight="bold", fontsize=9.5)
 
-def plot_player_profile(
-    player_name: str,
-    pct_df: pd.DataFrame,
-    raw_df: pd.DataFrame,
-    metrics: list[str],
-    output_path: Path,
-) -> None:
-    """Generates and saves a 300 DPI horizontal percentile bar chart."""
-    player_pct = pct_df.loc[pct_df["Player"] == player_name, metrics].iloc[0]
-    player_raw = raw_df.loc[raw_df["Player"] == player_name, metrics].iloc[0]
-    minutes = int(raw_df.loc[raw_df["Player"] == player_name, "Minutes"].iloc[0])
-
-    # Colour-code bars by percentile tier
-    colors = []
-    for val in player_pct.values:
-        if val >= 75:
-            colors.append("#2a9d8f")  # Strong (Teal/Green)
-        elif val >= 40:
-            colors.append("#e9c46a")  # Average (Amber)
-        else:
-            colors.append("#e76f51")  # Below Average (Coral/Red)
-
-    fig, ax = plt.subplots(figsize=(9, 5.5))
-    y_pos = np.arange(len(metrics))
-
-    bars = ax.barh(y_pos, player_pct.values, color=colors, height=0.62, edgecolor="none")
-
-    # Add percentile + raw value labels
-    for bar, pct_val, raw_val in zip(bars, player_pct.values, player_raw.values):
-        ax.text(
-            min(pct_val + 2, 102),
-            bar.get_y() + bar.get_height() / 2,
-            f"{pct_val}th  ({raw_val})",
-            va="center",
-            ha="left",
-            fontsize=9,
-            fontweight="bold",
-            color="#222222",
-        )
-
-    ax.set_yticks(y_pos)
-    ax.set_yticklabels(metrics, fontsize=10, color="#222222")
-    ax.invert_yaxis()  # Top metric at the top
-    ax.set_xlim(0, 118)
-    ax.set_xlabel("Percentile Rank (vs. Positional Peer Group)", fontsize=10, labelpad=8)
-    ax.axvline(50, color="#888888", linestyle="--", linewidth=0.9, alpha=0.7)
-
-    ax.set_title(
-        f"{player_name} — Striker Profile ({minutes} mins)\n"
-        "Sample Data | Percentile Ranks (Raw per-90 value in brackets)",
-        fontsize=12,
+    fig.suptitle(
+        f"{meta['name']} — {meta['position']} | {meta['club']} (Age {meta['age']}) | "
+        f"Overall Grade: {meta['overall_grade']}/10  |  Verdict: {meta['verdict']}",
+        fontsize=12.5,
         fontweight="bold",
-        loc="left",
-        pad=14,
+        y=0.98,
+    )
+    fig.text(
+        0.5,
+        0.02,
+        f"Scouted: {meta['date_scouted']} vs {meta['opponent']} ({meta['competition']}) | "
+        f"Scout: {meta['scout']} | Role: {meta['role']}",
+        ha="center",
+        fontsize=8.5,
+        color="#444444",
     )
 
-    ax.spines["top"].set_visible(False)
-    ax.spines["right"].set_visible(False)
-    ax.spines["left"].set_color("#cccccc")
-    ax.spines["bottom"].set_color("#cccccc")
-    ax.tick_params(axis="x", labelsize=9, colors="#444444")
-
-    plt.tight_layout()
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    plt.savefig(output_path, dpi=300, bbox_inches="tight")
+    plt.tight_layout(rect=[0, 0.05, 1, 0.93])
+    plt.savefig(output_path, dpi=300)
     plt.close(fig)
-
-
-def main() -> None:
-    """Runs the player profiling pipeline and exports the chart."""
-    metrics = [
-        "xG / 90",
-        "Shots / 90",
-        "Key Passes / 90",
-        "Progressive Carries / 90",
-        "Touches in Box / 90",
-        "Aerial Duels Won / 90",
-        "Defensive Pressures / 90",
-        "Pass Completion %",
-    ]
-
-    # Resolve path relative to this script (no hardcoded absolute paths)
-    project_dir = Path(__file__).resolve().parent.parent
-    output_path = project_dir / "visuals" / "player_profile.png"
-
-    raw_df = load_sample_data()
-    pct_df = calculate_percentiles(raw_df, metrics)
-
-    # TODO: Change target_player to whichever player you want to profile
-    target_player = "Alfie Rutherford"
-
-    plot_player_profile(target_player, pct_df, raw_df, metrics, output_path)
-    print(f"Saved player profile chart to: {output_path}")
+    print(f"Saved player profile visual to {output_path}")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Generate a player scouting card from JSON.")
+    parser.add_argument("--input", required=True, help="Path to player report JSON file.")
+    parser.add_argument("--output", default=None, help="Optional custom output .png path.")
+    args = parser.parse_args()
+
+    input_path = Path(args.input)
+    report_data = json.loads(input_path.read_text(encoding="utf-8"))
+    out_file = Path(args.output) if args.output else VISUALS_DIR / f"{input_path.stem}.png"
+
+    plot_player_profile(report_data, out_file)
