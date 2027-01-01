@@ -1,42 +1,32 @@
 # Football Analytics Portfolio
 
-A collection of football analytics, scouting, and recruitment projects built with Python. The portfolio combines quantitative analysis with practical scouting workflows.
+A collection of football analytics, scouting, and recruitment projects built in Python—bridging quantitative data analysis with qualitative video scouting workflows. All three scouting lanes pull through into a single, live multi-page Streamlit application.
 
-## Live Recruitment Dashboard
-
+## Live Interactive App
 [![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://chemmingrecruitment-dashboard.streamlit.app/)
 
-[Launch the Recruitment Dashboard](https://chemmingrecruitment-dashboard.streamlit.app/)
+Launch the unified multi-page app here: **[chemmingrecruitment-dashboard.streamlit.app](https://chemmingrecruitment-dashboard.streamlit.app/)**
 
-The dashboard is deployed with Streamlit Community Cloud. To enable automatic updates, configure the app to use this repository, the `main` branch, and `03-recruitment-dashboard/src/app.py` as its app file. After that one-time setup, pushes to `main` will trigger a redeployment.
+Use the sidebar navigation in the app to switch seamlessly between:
+* **Opposition Analysis** — PPDA vs. High Turnovers scatter plots, league pressing table, and opponent highlighting.
+* **Player Profiles** — Positional percentile rankings and per-90 benchmarks across key metrics.
+* **Recruitment Dashboard** — Filterable player shortlist by age, minutes played, position/role, and interactive metric comparisons.
 
 ## Projects
+* **[01-opposition-analysis](./01-opposition-analysis/)** — Opposition tactical and pressing intensity analysis (integrated into the live Streamlit app).
+* **[02-player-profiles](./02-player-profiles/)** — Quantitative player profiling using positional percentile ranks (integrated into the live Streamlit app).
+* **[03-recruitment-dashboard](./03-recruitment-dashboard/)** — Multi-page Streamlit application housing the Recruitment Shortlist alongside Opposition Analysis and Player Profiles.
 
-### 1. Opposition Analysis
-
-Analyzes opposition pressing and defensive intensity using metrics such as PPDA, high turnovers, and passes allowed per sequence.
-
-[View the project README](./01-opposition-analysis/README.md)
-
-### 2. Player Profiles
-
-Compares players with positional peers using percentile ranks across selected performance metrics.
-
-[View the project README](./02-player-profiles/README.md)
-
-### 3. Recruitment Dashboard
-
-An interactive Streamlit and Plotly dashboard for filtering and comparing players by age, minutes, position, and performance metrics. The dashboard currently uses demonstration scouting data.
-
-[View the project README](./03-recruitment-dashboard/README.md)
+## Tech Stack
+* **Language:** Python 3.12
+* **Data & Analysis:** `pandas`, `numpy`
+* **Visualisation:** `matplotlib`, `plotly`
+* **Web App & Deployment:** `streamlit` (Streamlit Community Cloud)
 
 ## Local Setup
-
-Requires Python 3.12 or later.
-
-Clone the repository and install its dependencies:
+Clone the repository and install the required dependencies:
 
 ```bash
-git clone https://github.com/callumhemming25-cyber/football-analytics-portfolio.git
+git clone [https://github.com/callumhemming25-cyber/football-analytics-portfolio.git](https://github.com/callumhemming25-cyber/football-analytics-portfolio.git)
 cd football-analytics-portfolio
-python -m venv .venv
+pip install -r requirements.txt
