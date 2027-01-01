@@ -17,6 +17,15 @@ Use the sidebar navigation in the app to switch seamlessly between:
 * **[02-player-profiles](./02-player-profiles/)** — Quantitative player profiling using positional percentile ranks (integrated into the live Streamlit app).
 * **[03-recruitment-dashboard](./03-recruitment-dashboard/)** — Multi-page Streamlit application housing the Recruitment Shortlist alongside Opposition Analysis and Player Profiles.
 
+## Reference Repositories
+Open-source football analytics repositories forked for inspiration and methodology benchmarking:
+
+jakeyk11/football-data-analytics
+
+eddwebster/football_analytics
+
+diegopastor/awesome-football-analytics
+
 ## Tech Stack
 * **Language:** Python 3.12
 * **Data & Analysis:** `pandas`, `numpy`
@@ -31,11 +40,3 @@ git clone [https://github.com/callumhemming25-cyber/football-analytics-portfolio
 cd football-analytics-portfolio
 pip install -r requirements.txt
 
-Reference Repositories
-Open-source football analytics repositories forked for inspiration and methodology benchmarking:
-
-jakeyk11/football-data-analytics
-
-eddwebster/football_analytics
-
-diegopastor/awesome-football-analytics
