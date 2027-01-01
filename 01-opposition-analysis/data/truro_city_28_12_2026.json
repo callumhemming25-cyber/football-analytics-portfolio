@@ -1,32 +1,65 @@
 {
   "meta": {
     "team": "Truro City",
-    "formation": "3-5-2 Single Pivot",
+    "formation": "3-5-2 (Single Pivot) / 5-3-2 OOP",
     "fixture": "Weston Super Mare 2–1 Truro City",
     "date": "28 Dec 2026",
-    "competition": "NL South"
+    "competition": "National League South"
   },
-  "priority_summary": "Priority 1: Right-channel runs  |  Priority 2: Direct balls / long throws to Target Man  |  Priority 3: Transitions & wide cut-ins",
-  "arrows": [
+  "key_threats": [
     {
-      "start": [77, 34],
-      "end": [82, 74],
-      "color": "#ffccd5",
-      "label": "Right-Side\nOverload\n(26' Assist)",
-      "label_pos": [89, 76]
+      "priority": 1,
+      "threat": "Final Third Right-Side Overloads",
+      "focus": "Christian Oxlade-Chamberlain (#12) & RWB Tom Tweedy (#37)",
+      "detail": "Oxlade-Chamberlain vacates RCB with late third-man runs (6', 14', 18', 26' assist, 28'), creating 2v1 situations against the opposition left-back and assisting Tom Dean's opener."
+    },
+    {
+      "priority": 2,
+      "threat": "Direct Balls & Long Throws into Target Man",
+      "focus": "Omar Bogle (#10)",
+      "detail": "Acts as the focal point for long throw-ins (2', 12', 40') and direct play; pins markers, lays off for shots (23'), and gambles on balls over the top (35')."
+    },
+    {
+      "priority": 3,
+      "threat": "Central Transitions (Post-64')",
+      "focus": "Ollie Dewsbury (#11) & Luke Jephcott (#15)",
+      "detail": "After Dewsbury entered (64'), Truro shifted to a fluid front two exploiting half-spaces (75' foul won, late Jephcott shot on target)."
+    },
+    {
+      "priority": 3,
+      "threat": "Cutting Inside onto Left Foot",
+      "focus": "Luke Jephcott (#15)",
+      "detail": "Consistently receives wide or on the edge of the box and cuts inside onto his left foot (17' SOT, second-half SOT, 93' blocked effort)."
     }
   ],
-  "lineup": [
-    {"x": 50, "y": 12, "number": 24, "label": "Stone (GK)", "color": "#1d3557"},
-    {"x": 24, "y": 29, "number": 20, "label": "Law (LCB)", "color": "#1d3557"},
-    {"x": 50, "y": 27, "number": 26, "label": "Kinsey (CCB)", "color": "#457b9d"},
-    {"x": 76, "y": 29, "number": 12, "label": "Oxlade-Chamb.\n(RCB)", "color": "#e63946"},
-    {"x": 14, "y": 51, "number": 3, "label": "Riley-Lowe\n(LWB)", "color": "#1d3557"},
-    {"x": 50, "y": 46, "number": 4, "label": "W. Dean (CDM)", "color": "#1d3557"},
-    {"x": 86, "y": 51, "number": 37, "label": "Tweedy (RWB)", "color": "#e63946"},
-    {"x": 34, "y": 65, "number": 14, "label": "Hasani (#8)", "color": "#1d3557"},
-    {"x": 66, "y": 65, "number": 33, "label": "T. Dean (#8)", "color": "#1d3557"},
-    {"x": 36, "y": 86, "number": 15, "label": "Jephcott (ST)", "color": "#f4a261"},
-    {"x": 64, "y": 86, "number": 10, "label": "Bogle (ST)", "color": "#f4a261"}
+  "weaknesses": [
+    "Single pivot (#4 Will Dean) struggles to sweep up second balls after initial defensive actions, exposing the backline.",
+    "Aggressive wide pressing by wing-backs creates tunnel vision, leaving internal channels open for underlapping runs (48', 69').",
+    "Vulnerable to back-post crosses when centre-backs are dragged wide (13', 68').",
+    "Set-piece concentration lapses at defensive corners (conceded goal at 58' and another big chance at 74').",
+    "Wide 1v1 isolation against pacey attackers (Kinsey beaten in wide transitions at 13' and 65').",
+    "Space vacated on the right side of the back three whenever Oxlade-Chamberlain pushes forward."
+  ],
+  "how_to_play_against": [
+    {
+      "area": "Nullifying Right-Side Overloads",
+      "instruction": "Deploy a disciplined left-sided midfielder to track Oxlade-Chamberlain as soon as he crosses halfway; pin LB to RWB Tweedy and immediately exploit the vacated RCB space in transition."
+    },
+    {
+      "area": "Defending Direct Play & Long Throws",
+      "instruction": "Engage Omar Bogle early and stay goal-side with physical contact so he cannot turn. Position a second defender to sweep lay-offs and drop 5 yards when deep distributors have open shoulders."
+    },
+    {
+      "area": "Stopping Central Transitions",
+      "instruction": "Keep a 'plus one' / 3-2 double-pivot rest defence when chasing. Anchor a disciplined #6 to intercept the first pass into Jephcott and commit tactical fouls early in the middle third."
+    },
+    {
+      "area": "Handling Luke Jephcott",
+      "instruction": "Show him outside onto his weaker right foot without biting on his feint inside, and stay alert to second-phase balls on the edge of the box."
+    },
+    {
+      "area": "Set-Piece Exploitation",
+      "instruction": "Look to win corners in volume to test their man-to-man corner marking and attack the back post."
+    }
   ]
 }
